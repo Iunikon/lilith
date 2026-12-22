@@ -1,0 +1,43 @@
+  /* LILITH (the FM-1's screen, docs/ui-noche in the firmware): the same look on the tablet.
+     Boxes with small rounded corners; what is chosen sits on the HOT fill inside a yellow frame (not white);
+     the knob being turned fills its box with a dark tone of its colour; an edited sound is an orange dot;
+     messages are a yellow strip; the sequencer's steps are teal. */
+  :root { --sel: #ffd24a; --step: #3ad2c5; --rr: 4px; --rr-s: 3px; }
+
+  /* corners: 4 px on boxes and buttons, 3 px on small ones, 2 px on steps */
+  button, .btn, .bx, .tp, .tl, .ro, .cx, .act, .cat, .fpad, .rbig, .rset, .lg, .rail .fv, .kd, .sd, .chip, .toast, .askb,
+  .sqk, .sqroll, .sqe, .sqvel, .sqt2, .lk, .lbi, .tool, .kf, .svc, .sc, .slt, .hrow, .mrow, .msm, .pce, .trr, .trm, .sgs, .dvs,
+  .pad, .stub, .mc, .syr, .mlr, .bkbar, .gate .bar2, .dvh, .scp, .sck, .nb[aria-current="page"] { border-radius: var(--rr); }
+  .stp button, .pcs button, .tp .opts button, button.ml, .stt button, .clks button, .csz button, .sqpg button, .lpt button,
+  .edtx, .tra, .lpx, .tbt, .ib { border-radius: var(--rr-s); }
+  .sq, .prc, .sqlc, .mss { border-radius: 2px; }
+  :focus-visible { border-radius: var(--rr-s); }
+
+  /* chosen: HOT fill, yellow frame; the dark ink meant for a white fill goes back to the normal tones */
+  .kd[aria-current="true"], .sd[aria-current="true"], .fv[aria-current="true"], .chip.sel, .kf[aria-current="true"]:not(.fk),
+  .sc.cur, .lpt button[aria-current="true"], .scp.cur, .stt[aria-label="SEQ"] button[aria-current="true"], .dvh, .pkl button[aria-selected="true"] {
+    background: var(--press); color: var(--tx); border-color: var(--sel); box-shadow: inset 0 0 0 1px var(--sel);
+    --tx-ink: var(--tx-2); --kind-d: var(--kind); --eng-d: var(--eng); }
+  .scp.cur b, .scp.cur span, .kf[aria-current="true"]:not(.fk) .num { color: var(--tx); }
+  .live2 { background: var(--sel); color: var(--page); border-radius: var(--rr-s); }
+  .sq.sel, .sqlc.sel, .mrow.sel, .msm.sel, .trr.sel, .ro.held { outline-color: var(--sel); border-color: var(--sel); }
+  .mc.sel.on { outline-color: var(--sel); }
+
+  /* the knob being turned: its box filled with a dark tone of its colour, the edge in its colour */
+  .tp.hot, .tl.hot, .ro.hot, .tp.t-fd.held, .tp.t-fd.hot, .tp.t-sw.hot { background: color-mix(in srgb, var(--c) 18%, var(--panel)); border-color: var(--c); }
+
+  /* edited: an orange dot after the name instead of the EDIT tag (the word stays for screen readers) */
+  .now.edited .n #name::after { content: ""; width: 10px; height: 10px; padding: 0; margin-left: 8px; border-radius: var(--rr-s); background: var(--fav); }
+  .edtx { font-size: 0 !important; width: 10px; height: 10px; padding: 0; background: var(--fav); }
+
+  /* messages: the yellow strip of the FM-1's top bar */
+  .toast { background: var(--sel); border-color: var(--sel); color: var(--page); }
+  .toast b, .toast .num { color: var(--page); } .toast i { background: var(--page) !important; }
+
+  /* the sequencer's steps */
+  .sq.on { background: color-mix(in srgb, var(--step) 16%, transparent); border-color: color-mix(in srgb, var(--step) 60%, transparent); }
+
+  /* the main button on the connect screen: the yellow of what is chosen; LILITH's logo above it */
+  .gate .btn.pri { background: var(--sel); border-color: var(--sel); color: var(--page); }
+  .gate .lilo { width: min(300px, 70%); height: auto; display: block; margin: 0 auto 8px; }
+  .lilo-s { width: 22px; height: 22px; flex: none; margin-right: 8px; }

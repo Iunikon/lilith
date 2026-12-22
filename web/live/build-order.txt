@@ -27,6 +27,7 @@ styles/frame/set.css
 styles/views/studio.css
 styles/screens/phone-base.css
 styles/screens/pc.css
+styles/lilith.css
 styles/interactions.css
 styles/performance.css
 styles/review.css
