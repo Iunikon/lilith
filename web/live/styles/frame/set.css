@@ -8,10 +8,10 @@
   .mll { display: grid; gap: 6px; margin-top: 12px; }
   .mlr { display: grid; grid-template-columns: 200px minmax(0, 1fr) 44px; align-items: center; gap: 10px; padding: 6px 10px; background: var(--raised); border: 1px solid var(--line); }
   .mlr .num { font-size: 13px; color: var(--tx-2); } .mlr b { font-size: 14px; } .mlr .dsc { height: 36px; }
-  .rsb .v { color: #ff3b30; } .rsb.on { background: #ff3b30; border-color: #ff3b30; color: #000; } .rsb.on .v, .rsb.on .s { color: #000; }
+  .rsb .v { color: var(--rec); } .rsb.on { background: var(--rec); border-color: var(--rec); color: var(--page); } .rsb.on .v, .rsb.on .s { color: var(--page); }
   .clk .v { font-size: 34px; } .clks { display: flex; align-items: center; gap: 6px; width: 100%; } .clks .num { font-size: 16px; margin-right: auto; color: var(--tx-2); }
   .clks button { width: 36px; height: 32px; background: var(--raised); border: 1px solid var(--line-2); color: var(--tx); font-size: 12px; }
-  body.setrec .bar::after { content: "● SET"; position: absolute; left: 50%; top: 2px; transform: translateX(-50%); font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #ff3b30; }
+  body.setrec .bar::after { content: "● SET"; position: absolute; left: 50%; top: 2px; transform: translateX(-50%); font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--rec); }
   .bar { position: relative; }
   @media (max-height: 540px) { .lrnbar { bottom: calc(52px + env(safe-area-inset-bottom, 0px)); font-size: 12px; } .mlr { grid-template-columns: 130px minmax(0, 1fr) 40px; } }
   /* the bar's MIDI button: MIDI learn from anywhere; white while learning (and with links kept, its text brighter) */

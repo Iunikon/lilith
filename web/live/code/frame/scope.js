@@ -51,7 +51,7 @@ function drawScope(cv) {
   const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(SCV.w * dpr), h = Math.round(SCV.h * dpr);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   const g = cv.getContext("2d"); g.imageSmoothingEnabled = false;
-  g.clearRect(0, 0, w, h); g.fillStyle = "#1e1e23"; g.fillRect(0, h >> 1, w, dpr);
+  g.clearRect(0, 0, w, h); g.fillStyle = "#1f3352"; g.fillRect(0, h >> 1, w, dpr);
   const propia = scTrace && performance.now() - scAt < 400;        /* the synth's wins while it keeps arriving */
   const caja = document.querySelector(".scope");
   if (caja) caja.classList.toggle("on", !!(propia || an));

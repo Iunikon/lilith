@@ -3,9 +3,9 @@
     border: 1px solid var(--line-2); transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease); }
   .svb svg { width: 18px; height: 18px; }
   .svb:active { background: var(--press); }
-  .svb.ed { background: var(--fav); border-color: var(--fav); color: #000; }
+  .svb.ed { background: var(--fav); border-color: var(--fav); color: var(--page); }
   .btn.pri2 { background: var(--tx); color: var(--page); border-color: var(--tx); }
-  .btn.pri2.ed { background: var(--fav); border-color: var(--fav); color: #000; }
+  .btn.pri2.ed { background: var(--fav); border-color: var(--fav); color: var(--page); }
   .sh { position: fixed; top: 72px; left: 50%; width: min(720px, calc(var(--vw) - 32px)); max-height: calc(var(--vh) - 96px); transform: translate(-50%, -8px);
     background: var(--panel); border: 1px solid var(--line-2); z-index: 9; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
     box-shadow: 0 24px 64px rgba(0, 0, 0, .7); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease), transform .2s var(--ease); }
@@ -31,6 +31,6 @@
   .shf .w { flex: 1; font-size: 13px; color: var(--fav); font-weight: 600; }
   .shf .btn { padding: 0 18px; }
   .btn.pri { background: var(--tx); color: var(--page); border-color: var(--tx); }
-  .btn.pri.warn { background: var(--fav); border-color: var(--fav); color: #000; }
+  .btn.pri.warn { background: var(--fav); border-color: var(--fav); color: var(--page); }
   .btn:disabled { opacity: .5; }
 

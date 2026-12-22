@@ -61,7 +61,7 @@
   .mt.off .mtr b, .mt.off .mtr s { opacity: .25; } .mt.off .mv { color: var(--tx-3); }
   .ml { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--tx-2); padding: 8px 12px; border-radius: 0; white-space: nowrap; }
   button.ml { border: 1px solid var(--line-2); min-height: 44px; display: inline-flex; align-items: center; }
-  button.ml[aria-checked="true"] { background: var(--c); color: #000; border-color: var(--c); }
+  button.ml[aria-checked="true"] { background: var(--c); color: var(--page); border-color: var(--c); }
   .mt.hot .mtr s { background: var(--tx); }
   /* arcs (HOME's four): large dials */
   .arcs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; height: 100%; align-items: center; }
@@ -102,7 +102,7 @@
   .tp .opts button { flex: 1; min-width: 0; border-radius: 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--tx-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
   .tp.t-two .opts button { background: var(--raised); text-align: left; padding: 0 12px; min-height: 40px; }
   .tp.t-seg .opts button { height: 44px; font-size: 12px; padding: 0 4px; }
-  .tp .opts button[aria-checked="true"] { background: var(--c); color: #000; }
+  .tp .opts button[aria-checked="true"] { background: var(--c); color: var(--page); }
   .tp.t-seg .tv, .tp.t-arr .tv { font-size: 32px; line-height: 40px; }
   .tp.t-arr .pos { position: absolute; right: 14px; top: 64px; font-size: 16px; color: var(--tx-3); }
   .tp.t-arr .arw { margin-top: auto; }

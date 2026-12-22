@@ -50,7 +50,7 @@
   .meta dd .k { color: var(--kind); }
   .dsc { font-size: 12px; font-weight: 700; color: var(--tx); text-decoration: underline; text-underline-offset: 3px; margin-left: 6px;
     min-height: 36px; padding: 0 6px; display: inline-flex; align-items: center; }
-  .dsc[data-arm="1"] { background: var(--fav); color: #000; text-decoration: none; }
+  .dsc[data-arm="1"] { background: var(--fav); color: var(--page); text-decoration: none; }
   .btn { height: 44px; border-radius: 0; background: var(--raised); border: 1px solid var(--line); display: flex; align-items: center;
     justify-content: center; gap: 8px; font-weight: 600; font-size: 13px; transition: background .15s var(--ease), border-color .15s var(--ease); }
   .btn:hover { border-color: var(--line-2); }

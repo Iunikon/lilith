@@ -3,7 +3,7 @@
     .rot { display: grid; place-items: center; align-content: center; gap: 16px; position: fixed; inset: 0; z-index: 99; background: var(--page); color: var(--tx); text-align: center; padding: 24px; font-size: 15px; }
     .rot svg { width: 64px; height: 64px; stroke: var(--tx); fill: none; stroke-width: 1.5; } .rot .btn { height: 52px; padding: 0 22px; margin-top: 8px; }
   }
-  .lpx { width: auto !important; padding: 0 5px; background: var(--danger) !important; color: #000 !important; font-weight: 800; margin-left: 6px; }   /* removing the page: red with ⚠ */
+  .lpx { width: auto !important; padding: 0 5px; background: var(--danger) !important; color: var(--page) !important; font-weight: 800; margin-left: 6px; }   /* removing the page: red with ⚠ */
   .pcs button { height: 44px; font-size: 13px; }   /* SEQ's note keys, finger-sized */
   @media (max-height: 540px) {                       /* phone: the value one Terminus size smaller, 40 px targets */
     .tp .tv { font-size: 24px; line-height: 28px; }
@@ -13,7 +13,7 @@
   }
   /* what erases or replaces, armed: red --danger with ⚠ (orange is only favourite, EDIT and Save) */
   .dsc[data-arm="1"], .dsc2[data-arm="1"], .sqk[data-arm="1"], .dva .btn[data-arm="1"], .lk.arm, .tool.arm, .btn.pri.warn {
-    background: var(--danger) !important; border-color: var(--danger) !important; color: #000 !important; }
+    background: var(--danger) !important; border-color: var(--danger) !important; color: var(--page) !important; }
   .dsc[data-arm="1"]::before, .dsc2[data-arm="1"]::before, .sqk[data-arm="1"]::before, .dva .btn[data-arm="1"]::before, .lk.arm::before, .tool.arm b::before, .btn.pri.warn::before { content: "⚠ "; }
   /* our own sheet (instead of confirm / prompt) */
   .askw { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .78); display: grid; place-items: center; padding: 16px; }
@@ -21,7 +21,7 @@
   .askb h2 { font-size: 18px; font-weight: 800; } .askb p { color: var(--tx-2); font-size: 14px; }
   .askb input { height: 52px; padding: 0 14px; background: var(--page); border: 1px solid var(--line-2); color: var(--tx); font-family: var(--num); font-size: 24px; -webkit-font-smoothing: none; }
   .askf { display: flex; gap: 8px; justify-content: flex-end; } .askf .btn { height: 44px; padding: 0 18px; }
-  .askf .dng { background: var(--danger); border-color: var(--danger); color: #000; }
+  .askf .dng { background: var(--danger); border-color: var(--danger); color: var(--page); }
   /* faders: the figure above the position line */
   .tp.t-fd .tv { z-index: 2; }   /* (the figure over the position line; no outline: it looked heavy) */
   @media (max-height: 540px) { .ml[data-short] .mlf { display: none; } .ml[data-short]::after { content: attr(data-short); } }   /* celular: DST CHO DLY REV */

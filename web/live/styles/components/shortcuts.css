@@ -47,7 +47,7 @@
   .quick { gap: 12px; }
   .tl { min-height: 112px; }
   /* (Live) the sound edited since it was loaded: the device's orange dot after its name */
-  .now.edited .n #name::after { content: "EDIT"; display: inline-block; font: 700 11px/1 var(--sans); letter-spacing: .06em; color: #000; background: var(--fav); padding: 3px 4px; margin-left: 8px; vertical-align: middle; }
+  .now.edited .n #name::after { content: "EDIT"; display: inline-block; font: 700 11px/1 var(--sans); letter-spacing: .06em; color: var(--page); background: var(--fav); padding: 3px 4px; margin-left: 8px; vertical-align: middle; }
   .meta .edtx { color: var(--tx-2); font-weight: 600; }
-  .edtx { display: inline-block; font: 700 11px/1 var(--sans) !important; letter-spacing: .06em; color: #000 !important; background: var(--fav); padding: 3px 4px; align-self: center; }   /* edited: the EDIT tag, as in the bar */
+  .edtx { display: inline-block; font: 700 11px/1 var(--sans) !important; letter-spacing: .06em; color: var(--page) !important; background: var(--fav); padding: 3px 4px; align-self: center; }   /* edited: the EDIT tag, as in the bar */
 

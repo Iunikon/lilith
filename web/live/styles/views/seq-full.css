@@ -6,7 +6,7 @@
   .sqk.num { font-family: var(--num); font-size: 16px; font-weight: 400; -webkit-font-smoothing: none; min-width: 48px; }
   .sqk:active { background: var(--press); } .sqk:disabled { opacity: .4; }
   .sqk.on { background: var(--tx); color: var(--page); border-color: var(--tx); }
-  .sqk[data-arm="1"] { background: var(--fav); border-color: var(--fav); color: #000; }
+  .sqk[data-arm="1"] { background: var(--fav); border-color: var(--fav); color: var(--page); }
   .sqsep { width: 0; height: 28px; margin: 0 6px; }   /* (a gap between groups, no line: tablet note 10) */
   .sqrg { display: flex; flex-direction: column; padding: 0 6px; } .sqrg small { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--tx-3); }
   .sqrg b { font-family: var(--num); font-size: 16px; font-weight: 400; -webkit-font-smoothing: none; }
@@ -54,7 +54,7 @@
   .lks { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .lk { height: 44px; padding: 0 10px; background: var(--raised); border: 1px solid var(--k4); color: var(--tx); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
   .lk b { font-family: var(--num); font-size: 16px; font-weight: 400; -webkit-font-smoothing: none; } .lk .x { color: var(--tx-3); }
-  .lk.arm { background: var(--fav); color: #000; } .lk.arm .x { color: #000; }
+  .lk.arm { background: var(--fav); color: var(--page); } .lk.arm .x { color: var(--page); }
   .lks .c { font-size: 12px; color: var(--tx-3); }
   /* patterns on the tablet */
   .sqlib { margin-top: 16px; padding: 12px; background: var(--raised); }   /* (a grey box, no line: tablet notes 10, 27) */
@@ -74,7 +74,7 @@
   .trl { cursor: ew-resize; touch-action: pan-y; } .trl.held { border-color: var(--k1); }
   .dva { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
   .dva .btn { height: 40px; padding: 0 14px; }
-  .dva .btn[data-arm="1"] { background: var(--fav); border-color: var(--fav); color: #000; }
+  .dva .btn[data-arm="1"] { background: var(--fav); border-color: var(--fav); color: var(--page); }
   .upb { grid-column: 1 / -1; height: 6px; background: var(--page); position: relative; } .upb i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--k1); }
   .dvs.busy { border-color: var(--k1); }
   label.btn { cursor: pointer; }

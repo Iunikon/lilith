@@ -6,7 +6,7 @@
 /* ------------------------------------------------------------------ basics --- */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const KC = ["var(--k1)", "var(--k2)", "var(--k3)", "var(--k4)"], KH = ["#287cff", "#1ecc70", "#ffc618", "#ff621a"];
+const KC = ["var(--k1)", "var(--k2)", "var(--k3)", "var(--k4)"], KH = ["#4a92ff", "#29df84", "#ffd24a", "#ff793a"];
 const STUDIO_URL = "clipper-editor-1.3.1.html";      /* the classic editor, next to this file in the tablet's downloads */
 const QS = new URLSearchParams(location.search);
 const store = { get(k) { try { return JSON.parse(localStorage.getItem("clipperlive:" + k)); } catch (e) { return null; } },

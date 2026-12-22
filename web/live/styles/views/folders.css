@@ -11,7 +11,7 @@
   .prow { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
   .prow .tp, .ci .tp { grid-column: auto; grid-row: auto; min-height: 100px; height: 100%; }   /* (lower: tablet note 11) */
   .tp.t-go { cursor: pointer; justify-content: space-between; } .tp.t-go .tv { font-size: 32px; line-height: 32px; color: var(--tx-2); }
-  .tp.t-go:active { background: var(--tx); } .tp.t-go:active .tv, .tp.t-go:active .tlb { color: #000; }
+  .tp.t-go:active { background: var(--tx); } .tp.t-go:active .tv, .tp.t-go:active .tlb { color: var(--page); }
   /* the device's other graphs: text and bars, in Terminus */
   .gfx { flex: 1; background: var(--page); border: 1px solid var(--line); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: hidden; }
   .gfx svg { width: 100%; height: 100%; }
@@ -37,7 +37,7 @@
   .msm { position: relative; height: 34px; display: flex; align-items: center; gap: 1px; padding: 0 6px 0 34px; background: var(--raised); }
   .msm span { position: absolute; left: 6px; font-size: 12px; color: var(--tx-3); } .msm.sel { outline: 1px solid var(--tx); } .msm.sel span { color: var(--tx); }
   .msm i { flex: 1; position: relative; height: 26px; } .msm i::after { content: ""; position: absolute; left: 0; right: 0; top: var(--t); height: max(1px, var(--h)); background: var(--c); }
-  .sqst { margin-left: auto; height: 40px; padding: 0 14px; font-size: 12px; font-weight: 700; color: #000; background: var(--k1); }
+  .sqst { margin-left: auto; height: 40px; padding: 0 14px; font-size: 12px; font-weight: 700; color: var(--page); background: var(--k1); }
   .sqst + .sqp { margin-left: 0; }
   /* the FX sends: the name toggles, the pencil opens its page */
   .mt.tg button.ml { width: 100%; justify-content: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
