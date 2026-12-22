@@ -9,6 +9,7 @@ function paintFlush() {
   PV.raf = 0; const keys = [...PV.keys]; PV.keys.clear();
   for (const k of keys) {
     const [s, id] = k.split(":").map(Number);
+    if (!s && MX.some((m) => id >= m && id < m + 3) && S.folder === "ESTUDIO" && STU.tab === "pb" && !MOD.drag) modRender();
     if (!s && MX.includes(id)) document.querySelector(`.mxr[data-src="${id}"]`)?.classList.toggle("off", !val(0, id));
     paintTile(s, id);
     paintCards(s, id);

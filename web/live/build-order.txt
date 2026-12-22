@@ -25,6 +25,7 @@ styles/views/home.css
 styles/components/scenes.css
 styles/frame/set.css
 styles/views/studio.css
+styles/views/modular.css
 styles/screens/phone-base.css
 styles/screens/pc.css
 styles/lilith.css
@@ -78,6 +79,7 @@ code/views/studio/tabs.js
 code/views/studio/backup.js
 code/views/studio/system.js
 code/views/studio/hybrid.js
+code/views/studio/modular.js
 code/views/studio/library.js
 code/lang/english.js
 code/frame/awake.js

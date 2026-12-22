@@ -1,0 +1,38 @@
+  /* ESTUDIO > Modular: the patch bay (modular.js). One SVG as wide as the card; the jacks' names in Terminus on a dark
+     backing; thick outlined cables in the colour of their signal. A finger scrolls the page until it presses a jack,
+     a name or a cable (those take the drag). */
+  .md { display: flex; flex-direction: column; gap: 10px; }
+  .mdtop2 { display: flex; align-items: center; gap: 12px; }
+  .mdn { color: var(--tx-2); font-size: 16px; } .mdn b { color: var(--tx); font-weight: 400; }
+  .mdtop2 .btn { margin-left: auto; height: 40px; padding: 0 14px; }
+  .mdtop2 .btn[data-arm="1"] { background: var(--danger); border-color: var(--danger); color: var(--page); }
+  .mdbox { background: var(--panel); border: 1px solid var(--line); border-radius: var(--rr, 4px); padding: 8px; }
+  .mdb { display: block; width: 100%; height: auto; max-height: calc(var(--vh, 100vh) - 230px); min-height: 280px; touch-action: pan-y; user-select: none; }
+  .mdb .mdj, .mdb .mdl, .mdb .mdc { touch-action: none; cursor: grab; }
+  .mdb text { font-family: var(--num); font-size: 22px; fill: var(--tx); text-anchor: middle; pointer-events: none; }
+  .mdb .mdsec, .mdb .mdleg, .mdb .mdmt { text-anchor: start; }
+  .mdb .mdsec { fill: var(--tx-2); }
+  .mdb .mdmt { fill: var(--tx-2); font-size: 20px; }
+  .mdb .mdcap { fill: var(--tx-3); font-size: 18px; }
+  .mdb .mdmod { fill: var(--raised); stroke: var(--line-2); stroke-width: 2; }
+  .mdb .mdbg { fill: var(--page); }
+  .mdb .mdlbox { fill: var(--page); stroke-width: 2; }
+  .mdb .mdgrip { fill: transparent; }
+  .mdb .mdring { stroke-width: 6; }
+  .mdb .mdhole { fill: var(--page); }
+  .mdb .mdtop { pointer-events: none; }
+  .mdb .mdhalo { fill: transparent; stroke: none; stroke-width: 5; }
+  .mdb .ok .mdhalo { fill: rgba(255, 210, 74, .18); stroke: var(--sel, #ffd24a); }
+  .mdb .from .mdhalo { stroke: var(--tx); }
+  .mdb .bad { opacity: .45; }
+  .mdb .mdcs { fill: none; stroke: var(--page); stroke-width: 14; stroke-linecap: round; pointer-events: stroke; }
+  .mdb .mdcc { fill: none; stroke-width: 8; stroke-linecap: round; pointer-events: none; }
+  .mdb .mdc.sel .mdcs { stroke: var(--sel, #ffd24a); stroke-width: 18; }
+  .mdb .mdplug { stroke: var(--page); stroke-width: 3; cursor: grab; }
+  .mdhint { color: var(--tx-2); font-size: 14px; min-height: 40px; display: flex; align-items: center; }
+  .mdsel { display: flex; align-items: center; gap: 12px; min-height: 40px; flex-wrap: wrap; }
+  .mdsel .mdw { font-family: var(--num); font-size: 16px; color: var(--tx-2); } .mdsel .mdw b { font-weight: 400; color: var(--tx); }
+  .mdsel input[type=range] { flex: 1; min-width: 160px; accent-color: var(--sel, #ffd24a); height: 32px; }
+  .mdsel output { font-size: 18px; min-width: 40px; text-align: right; }
+  .mdsel .btn { height: 40px; padding: 0 14px; }
+  @media (max-height: 540px) { .mdb { max-height: none; min-height: 0; } .mdbox { padding: 4px; } }   /* the phone: the bay as wide as the screen, the page scrolls */
