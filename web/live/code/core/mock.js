@@ -117,8 +117,9 @@ function makeMock(onFrame) {
       default: return null;
     }
   }
-  /* the player on the FM-1: a page opened, then a knob of it turned; the SEQ cursor moved a step */
-  setInterval(() => {
+  /* the player on the FM-1: a page opened, then a knob of it turned; the SEQ cursor moved a step. Off unless asked (?mock=1&moving=1): the example
+     FM-1 stays still, so its values can be looked at and edited */
+  if (QS.get("moving") === "1") setInterval(() => {
     if (!m.watch) return;
     if (Date.now() - touchedAt > 15000 && Math.random() < .35) { sq.cur = (sq.cur + 1) % Math.max(1, m.p[29] || 16); push(C.CURSOR, [sq.cur]); }   /* (not under the finger of whoever tries it) */
     const pages = D.pages.filter((x) => x.scope < 2 && FAMS[x.folder] && x.ids.some((i) => i < 127));
