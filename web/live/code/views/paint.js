@@ -9,7 +9,7 @@ function paintFlush() {
   PV.raf = 0; const keys = [...PV.keys]; PV.keys.clear();
   for (const k of keys) {
     const [s, id] = k.split(":").map(Number);
-    if (!s && MX.some((m) => id >= m && id < m + 3) && S.folder === "ESTUDIO" && STU.tab === "pb" && !MOD.drag) modRender();
+    if (!s && MX.some((m) => id >= m && id < m + 3) && S.folder === "MODULAR" && !MOD.drag) modRender();
     if (!s && MX.includes(id)) document.querySelector(`.mxr[data-src="${id}"]`)?.classList.toggle("off", !val(0, id));
     paintTile(s, id);
     paintCards(s, id);
@@ -114,7 +114,7 @@ function renderWork() {
   const f = S.folder;
   SQ.full = f === "ESTUDIO" || (f === "SEQ" && S.seqMode !== "steps");   /* (SEQ: the advanced one first, Pasos the second; Estudio: always) */
   $("edit").innerHTML = f === "ESTUDIO" ? studioView() : f === "SAVE" ? soundsView() : f === "LIVE" ? cfgView("live", "Live") : f === "HOME" ? homeView() : f === "REC" ? recView()
-    : f === "SEQ" ? seqView()
+    : f === "SEQ" ? seqView() : f === "MODULAR" ? modularView()
     : folderView(f);
 }
 function flashRowQuiet(title) { document.querySelectorAll(`#edit [data-title="${CSS.escape(title)}"]`).forEach((r) => r.classList.add("dev")); }

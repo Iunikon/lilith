@@ -2,12 +2,25 @@
      backing; thick outlined cables in the colour of their signal. A finger scrolls the page until it presses a jack,
      a name or a cable (those take the drag). */
   .md { display: flex; flex-direction: column; gap: 10px; }
-  .mdtop2 { display: flex; align-items: center; gap: 12px; }
+  .mdtop2 { display: flex; align-items: center; gap: 14px; }
+  .mdt { font-size: 22px; font-weight: 800; letter-spacing: .01em; }
+  /* the bay takes the room; the knobs of what is picked beside it (under it on a narrow screen) */
+  .mdgrid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, 380px); gap: 12px; align-items: start; }
+  .mdmain { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .mdk { background: var(--panel); border: 1px solid var(--line); border-radius: var(--rr, 4px); padding: 10px; display: flex; flex-direction: column; gap: 10px;
+    max-height: calc(var(--vh, 100vh) - 200px); overflow-y: auto; position: sticky; top: 0; }
+  .mdkh { display: flex; align-items: center; gap: 8px; font-size: 16px; } .mdkh b { font-family: var(--num); font-weight: 400; font-size: 20px; }
+  .mdkh span { margin-left: auto; color: var(--tx-3); font-size: 12px; }
+  .mdk .pgx { margin: 0; } .mdk .prow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .mdk .pgr { max-height: 110px; overflow: hidden; }
+  .mdb .mdmod.mdpk { stroke: var(--sel, #ffd24a); stroke-width: 3; }
+  .mdb .mdmod, .mdb .mdmh { cursor: pointer; }
+  .mdb .mdl.mdpk .mdbg, .mdb .mdl.mdpk .mdlbox { stroke: var(--sel, #ffd24a); stroke-width: 3; }
   .mdn { color: var(--tx-2); font-size: 16px; } .mdn b { color: var(--tx); font-weight: 400; }
   .mdtop2 .btn { margin-left: auto; height: 40px; padding: 0 14px; }
   .mdtop2 .btn[data-arm="1"] { background: var(--danger); border-color: var(--danger); color: var(--page); }
   .mdbox { background: var(--panel); border: 1px solid var(--line); border-radius: var(--rr, 4px); padding: 8px; }
-  .mdb { display: block; width: 100%; height: auto; max-height: calc(var(--vh, 100vh) - 230px); min-height: 280px; touch-action: pan-y; user-select: none; }
+  .mdb { display: block; width: 100%; height: auto; max-height: calc(var(--vh, 100vh) - 220px); min-height: 280px; touch-action: pan-y; user-select: none; }
   .mdb .mdj, .mdb .mdl, .mdb .mdc { touch-action: none; cursor: grab; }
   .mdb text { font-family: var(--num); font-size: 22px; fill: var(--tx); text-anchor: middle; pointer-events: none; }
   .mdb .mdsec, .mdb .mdleg, .mdb .mdmt { text-anchor: start; }
@@ -35,4 +48,10 @@
   .mdsel input[type=range] { flex: 1; min-width: 160px; accent-color: var(--sel, #ffd24a); height: 32px; }
   .mdsel output { font-size: 18px; min-width: 40px; text-align: right; }
   .mdsel .btn { height: 40px; padding: 0 14px; }
+  @media (max-height: 540px), (max-width: 900px) { .mdgrid { grid-template-columns: minmax(0, 1fr); } .mdk { max-height: none; position: static; } .mdk .prow { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
   @media (max-height: 540px) { .mdb { max-height: none; min-height: 0; } .mdbox { padding: 4px; } }   /* the phone: the bay as wide as the screen, the page scrolls */
+  /* MODULAR takes the favourites' rail for the bay (as SAVE does); the phone keeps its panels */
+  @media (min-height: 541px) {
+    .body:has(#edit[data-folder="MODULAR"]) { grid-template-columns: 232px minmax(0, 1fr) 0; } .body:has(#edit[data-folder="MODULAR"]) .rail.r { display: none; }
+  }
+  @media (min-height: 541px) and (max-width: 1100px) { .body:has(#edit[data-folder="MODULAR"]) { grid-template-columns: 0 minmax(0, 1fr) 0; } }

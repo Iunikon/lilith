@@ -3,13 +3,12 @@
    only, since 14 nov: tablet note 16). The samples, drum kits, library and projects (bento.js devView), the complete backup (BK_LIST / BK_GET / BK_PUT and
    the sample slots, as editor.html backupCapture / backupRestore: the same file, either way), the system */
 const STU = { tab: "hy", busy: false, prog: 0, msg: "" };
-const STABS = [["hy", "HYBRID", "edit"], ["pb", "Modular", "lfo"], ["SMP", "Samples", "save"], ["LIB", "Biblioteca", "save"],
+const STABS = [["hy", "HYBRID", "edit"], ["SMP", "Samples", "save"], ["LIB", "Biblioteca", "save"],
   ["PRJ", "Proyectos", "save"], ["bak", "Copia de seguridad", "save"], ["sys", "Sistema", "glo"]];
 function studioView() {
   const t = STU.tab;
   let body;
   if (t === "hy") body = hyView();
-  else if (t === "pb") body = modularView();
   else if (t === "bak") body = backupView();
   else if (t === "sys") body = systemView();
   else body = devView(t);
