@@ -52,7 +52,7 @@ const DICT = {
   "Drum kits": "Drum kits", "Biblioteca": "Library", "Proyectos": "Projects", "Samples": "Samples", "Subir WAV": "Upload WAV", "Reemplazar": "Replace", "Cargar": "Load", "Guardar encima": "Save over", "Ocupado": "Used", "Vacío": "Empty", "Abrir": "Open",
   "Modular": "Modular", "Quitar todos": "Remove all", "Quitar": "Remove", "Cable quitado": "Cable removed", "Ese cable ya está": "That cable is already there", "Cantidad del cable": "Cable amount",
   "Arrastra de una salida a una entrada para poner un cable. Toca un módulo o un conector para ver sus perillas; toca un cable para su cantidad.": "Drag from an output to an input to patch a cable. Tap a module or a jack to see its knobs; tap a cable for its amount.",
-  "salida": "output", "entrada": "input", "Perillas": "Knobs", "Esto no tiene perillas propias en el FM-1: se mueve solo con cables.": "This has no knobs of its own on the FM-1: only cables move it.", "MODULAR": "MODULAR",
+  "salida": "output", "Cerrar las perillas": "Close the knobs", "entrada": "input", "Perillas": "Knobs", "Esto no tiene perillas propias en el FM-1: se mueve solo con cables.": "This has no knobs of its own on the FM-1: only cables move it.", "MODULAR": "MODULAR",
   "Conecta el FM-1 para ver y poner cables en su matriz.": "Connect the FM-1 to see and patch its matrix.", "Este FM-1 no publica su matriz.": "This FM-1 does not publish its matrix.",
   "Copia de seguridad": "Backup", "Sistema": "System", "Avanzado en Estudio": "Advanced in Studio", "Estudio": "Studio", "ESTUDIO": "STUDIO",
   "Guardar una copia": "Save a backup", "Restaurar desde un archivo": "Restore from a file", "COPIA DE SEGURIDAD": "BACKUP", "SISTEMA": "SYSTEM",

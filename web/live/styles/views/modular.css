@@ -4,13 +4,15 @@
   .md { display: flex; flex-direction: column; gap: 10px; }
   .mdtop2 { display: flex; align-items: center; gap: 14px; }
   .mdt { font-size: 22px; font-weight: 800; letter-spacing: .01em; }
-  /* the bay takes the room; the knobs of what is picked beside it (under it on a narrow screen) */
-  .mdgrid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, 380px); gap: 12px; align-items: start; }
-  .mdmain { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .mdk { background: var(--panel); border: 1px solid var(--line); border-radius: var(--rr, 4px); padding: 10px; display: flex; flex-direction: column; gap: 10px;
-    max-height: calc(var(--vh, 100vh) - 200px); overflow-y: auto; position: sticky; top: 0; }
-  .mdkh { display: flex; align-items: center; gap: 8px; font-size: 16px; } .mdkh b { font-family: var(--num); font-weight: 400; font-size: 20px; }
-  .mdkh span { margin-left: auto; color: var(--tx-3); font-size: 12px; }
+  /* the bay takes the whole width; the knobs of what is picked float over it (movable by their title bar) */
+  .mdmain { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .mdk { position: absolute; top: 44px; right: 12px; z-index: 5; width: min(380px, calc(100% - 24px)); max-height: min(78%, calc(var(--vh, 100vh) - 220px));
+    overflow-y: auto; background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--rr, 4px); padding: 0 10px 10px;
+    display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4); }
+  .mdk[hidden] { display: none; }
+  .mdkh { display: flex; align-items: center; gap: 8px; font-size: 16px; position: sticky; top: 0; z-index: 1; background: var(--panel); padding: 8px 0 6px; margin: 0; cursor: move; touch-action: none; border-bottom: 1px solid var(--line); }
+  .mdx { width: 40px; height: 40px; display: grid; place-items: center; color: var(--tx-2); margin-left: 4px; flex: none; } .mdx:hover { color: var(--tx); background: var(--press); } .mdkh b { font-family: var(--num); font-weight: 400; font-size: 20px; }
+  .mdkh b { flex: 1; min-width: 0; } .mdkh span { color: var(--tx-3); font-size: 12px; }
   .mdk .pgx { margin: 0; } .mdk .prow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .mdk .pgr { max-height: 110px; overflow: hidden; }
   .mdb .mdmod.mdpk { stroke: var(--sel, #ffd24a); stroke-width: 3; }
@@ -20,7 +22,7 @@
   .mdtop2 .btn { margin-left: auto; height: 40px; padding: 0 14px; }
   .mdtop2 .btn[data-arm="1"] { background: var(--danger); border-color: var(--danger); color: var(--page); }
   .mdbox { background: var(--panel); border: 1px solid var(--line); border-radius: var(--rr, 4px); padding: 8px; }
-  .mdb { display: block; width: 100%; height: auto; max-height: calc(var(--vh, 100vh) - 220px); min-height: 280px; touch-action: pan-y; user-select: none; }
+  .mdb { display: block; width: 100%; height: auto; max-height: calc(var(--vh, 100vh) - 200px); min-height: 280px; touch-action: pan-y; user-select: none; }
   .mdb .mdj, .mdb .mdl, .mdb .mdc { touch-action: none; cursor: grab; }
   .mdb text { font-family: var(--num); font-size: 22px; fill: var(--tx); text-anchor: middle; pointer-events: none; }
   .mdb .mdsec, .mdb .mdleg, .mdb .mdmt { text-anchor: start; }
@@ -48,7 +50,7 @@
   .mdsel input[type=range] { flex: 1; min-width: 160px; accent-color: var(--sel, #ffd24a); height: 32px; }
   .mdsel output { font-size: 18px; min-width: 40px; text-align: right; }
   .mdsel .btn { height: 40px; padding: 0 14px; }
-  @media (max-height: 540px), (max-width: 900px) { .mdgrid { grid-template-columns: minmax(0, 1fr); } .mdk { max-height: none; position: static; } .mdk .prow { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+  @media (max-height: 540px) { .mdk { position: fixed; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0; width: auto; max-height: 62vh; border-radius: var(--rr, 4px) var(--rr, 4px) 0 0; z-index: 40; } .mdkh { cursor: default; } .mdk .pgr { display: none; } .mdk .prow { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
   @media (max-height: 540px) { .mdb { max-height: none; min-height: 0; } .mdbox { padding: 4px; } }   /* the phone: the bay as wide as the screen, the page scrolls */
   /* MODULAR takes the favourites' rail for the bay (as SAVE does); the phone keeps its panels */
   @media (min-height: 541px) {

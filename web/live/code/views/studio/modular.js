@@ -16,7 +16,7 @@ const MOD_IN = [
   [["SENDS", [28, 29, 30]], ["AMP", [4, 5]], ["EDIT", [7, 8, 9, 10, 11, 12, 13, 14]]],
 ];
 const MB = { W: 1248, OY: [80, 158, 236], OM: 62, IY: 374, IRH: 134, IM: 10, GAP: 0.5, JR: 16, CH: 12, HIT: 40, AWAY: 70 };
-const MOD = { drag: null, sel: null, pick: { k: "m:EDIT" } };
+const MOD = { drag: null, sel: null, pick: { k: "" }, fx: null, fy: null };   /* fx, fy: where the knobs' window was moved to */
 /* what a tap on a module or an output opens beside the bay: the FM-1 pages that set it (LAYOUT titles) */
 const MOD_PG_MOD = { CONTROL: ["MOD"], LFOs: ["LFO", "LFO 2", "LFO 3"], OSCILLATORS: ["EDIT 2", "VOICE", "VOICE 2"], FILTERS: ["EDIT 1", "FILTER"],
   ENVELOPES: ["ENV", "ENV 2"], SENDS: ["FX", "DLY", "REVERB", "CHORUS"], AMP: ["VOICE 2", "EQ+COMP"], EDIT: ["EDIT 1", "EDIT 2"] };
@@ -126,7 +126,8 @@ function modKnobs() {
   const pages = titles.map((t) => LAYOUT.find((p) => p.title === t && pageOn(p))).filter(Boolean)
     .map((p) => ({ title: p.title, folder: p.folder, s: p.scope, ids: p.ids }));
   const body = pages.map((p) => pageRow(p, null)).join("");
-  return `<header class="mdkh"><svg class="i"><use href="#i-patch"/></svg><b>${esc(name)}</b>${j && !k.startsWith("m:") ? `<span>${j.out ? "salida" : "entrada"}</span>` : ""}</header>
+  return `<header class="mdkh" data-mdmove="1"><svg class="i"><use href="#i-patch"/></svg><b>${esc(name)}</b>${j && !k.startsWith("m:") ? `<span>${j.out ? "salida" : "entrada"}</span>` : ""}
+    <button class="mdx" data-md="close" aria-label="Cerrar las perillas"><svg class="i"><use href="#i-x"/></svg></button></header>
     ${body || `<p class="pce">Esto no tiene perillas propias en el FM-1: se mueve solo con cables.</p>`}`;
 }
 function modularView() {
@@ -134,18 +135,30 @@ function modularView() {
   const n = modCables().length;
   return `<div class="md"><div class="mdtop2"><h2 class="mdt">Modular</h2><span class="num mdn"><b>${n}</b> de ${MX.length} cables</span>
       <button class="btn" data-md="clear"${n ? "" : " disabled"}>Quitar todos</button></div>
-    <div class="mdgrid"><div class="mdmain"><div class="mdbox" id="mdbox">${modSvg()}</div><div id="mdfoot">${modSelBar()}</div></div>
-      <aside class="mdk" id="mdk" aria-label="Perillas">${modKnobs()}</aside></div></div>`;
+    <div class="mdmain"><div class="mdbox" id="mdbox">${modSvg()}</div><div id="mdfoot">${modSelBar()}</div>
+      <aside class="mdk" id="mdk" role="dialog" aria-label="Perillas"${MOD.pick.k ? "" : " hidden"} style="${modPos()}">${MOD.pick.k ? modKnobs() : ""}</aside></div></div>`;
 }
 function modRender(knobs) {
   if (S.folder !== "MODULAR") return;
   const box = $("mdbox"); if (!box) { renderWork(); return; }
   box.innerHTML = modSvg();
   if (!MOD.busy) $("mdfoot").innerHTML = modSelBar();
-  if (knobs) $("mdk").innerHTML = modKnobs();
+  if (knobs) { const k = $("mdk"); k.hidden = !MOD.pick.k; k.innerHTML = MOD.pick.k ? modKnobs() : ""; k.style.cssText = modPos(); }
   const n = document.querySelector(".mdn b"); if (n) n.textContent = modCables().length;
 }
 const modPick = (k) => { MOD.pick = { k }; modRender(true); };
+/* the knobs float over the bay, top right until moved by their title bar (a phone: a sheet over the bottom) */
+const modPos = () => (MOD.fx == null ? "" : `left:${MOD.fx}px;top:${MOD.fy}px;right:auto`);
+document.addEventListener("pointerdown", (e) => {
+  const h = e.target.closest("[data-mdmove]"); if (!h || e.target.closest("button") || isPhone()) return;
+  const w = $("mdk"), box = w.offsetParent.getBoundingClientRect(), r0 = w.getBoundingClientRect(), dx = e.clientX - r0.left, dy = e.clientY - r0.top;
+  const mv = (ev) => {
+    MOD.fx = Math.max(0, Math.min(box.width - r0.width, ev.clientX - box.left - dx)); MOD.fy = Math.max(0, Math.min(box.height - Math.min(r0.height, box.height), ev.clientY - box.top - dy));   /* (all of it inside the bay) */
+    w.style.cssText = modPos();
+  };
+  const up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); };
+  addEventListener("pointermove", mv); addEventListener("pointerup", up); e.preventDefault();
+});
 /* a slot's three values: through setVal, as the MATRIX knobs (the device echoes, the MATRIX block follows) */
 const modSet = (n, s, d, a) => { const id = MX[n]; setVal(0, id, s); setVal(0, id + 1, d); setVal(0, id + 2, a); };
 function modPt(e) {
@@ -176,7 +189,7 @@ document.addEventListener("pointerdown", (e) => {
   else if (e.target.closest("[data-mod]") && !e.target.closest("[data-jack]") && !modAt(pt[0], pt[1], L)) { modPick("m:" + e.target.closest("[data-mod]").dataset.mod); return; }
   else {
     const jk = e.target.closest("[data-jack]"), j = jk ? L.jacks.get(jk.dataset.jack) : modAt(pt[0], pt[1], L);
-    if (!j) { if (MOD.sel != null) { MOD.sel = null; modRender(); } return; }
+    if (!j) { if (MOD.sel != null) { MOD.sel = null; modRender(); } else if (MOD.pick.k) modPick(""); return; }
     MOD.drag = { from: j.k, slot: null, x: null, y: null, moved: false, sx: e.clientX, sy: e.clientY };
   }
   e.preventDefault(); svg.setPointerCapture(e.pointerId); modRender();
@@ -207,6 +220,7 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-md]"); if (!b) return;
+  if (b.dataset.md === "close") { modPick(""); return; }
   if (b.dataset.md === "del" && MOD.sel != null) { modSet(MOD.sel, 0, 0, 0); MOD.sel = null; modRender(); }
   if (b.dataset.md === "clear") {
     if (b.dataset.arm !== "1") { b.dataset.arm = "1"; b.textContent = "¿Seguro?"; setTimeout(() => { b.dataset.arm = ""; b.textContent = "Quitar todos"; }, 2500); return; }
