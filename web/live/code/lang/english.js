@@ -31,7 +31,7 @@ const DICT = {
   "Este navegador no tiene Web MIDI. Usa Chrome.": "This browser has no Web MIDI. Use Chrome.", "Sin permiso para MIDI. Permítelo en Chrome y vuelve a intentar.": "No MIDI permission. Allow it in Chrome and try again.",
   "El FM-1 no responde. ¿Tiene instalado el firmware con Live (protocolo 15)?": "The FM-1 doesn't answer. Does it run the firmware with Live (protocol 15)?", "Se perdió la conexión con el FM-1.": "The connection to the FM-1 was lost.",
   "Salida": "Output", "Usar audio USB del FM-1": "Use the FM-1's USB audio", "Sin audio del FM-1": "No audio from the FM-1", "Onda del FM-1": "The FM-1's wave",
-  "En el sinte": "On the synth", "Seguir": "Follow", "Cambios": "Changes", "Editado": "Edited", "Gira el aparato": "Turn the device", "LILITH Live se usa en horizontal.": "LILITH Live is used in landscape.", "Guardar": "Save", "Descartar": "Discard", "Descartar lo editado": "Discard the edits",
+  "En el sinte": "On the synth", "Seguir": "Follow", "Cambios": "Changes", "Editado": "Edited", "Guardar": "Save", "Descartar": "Discard", "Descartar lo editado": "Discard the edits",
   "Aquí sale la página que el sinte tiene abierta, con sus 4 knobs.": "The page open on the synth shows here, with its 4 knobs.",
   "Aquí sale lo que cambies, en el sinte o aquí.": "What you change, on the synth or here, shows here.", "Lo que cambies, en el sinte o en la tablet, sale aquí. Toca": "What you change, on the synth or the tablet, shows here. Tap",
   "para volver atrás.": "to go back.", "Favoritos": "Favourites", "Tus favoritos del sinte salen aquí.": "Your synth's favourites show here.",
@@ -112,7 +112,7 @@ const DICT = {
   /* the SEQ toolbar in groups (tablet note 26) */
   "Bajar un semitono": "Down a semitone", "Subir un semitono": "Up a semitone", "Bajar una octava": "Down an octave", "Subir una octava": "Up an octave", "Más herramientas": "More tools", "TONO": "PITCH", "8VA": "8VE", "Octava abajo": "Octave down", "Octava arriba": "Octave up", "Edición": "Editing", "Altura": "Pitch", "▼ 8va": "▼ 8ve", "8va ▲": "8ve ▲",
   "Reordenar": "Reorder",
-  "Ver en horizontal": "Show in landscape", "Este navegador no deja girar la pantalla: gira el aparato": "This browser won't turn the screen: turn the device",
+
 };
 const RX = [
   [/^Subir en la lista: (.+)$/, "Move up: $1"], [/^Bajar en la lista: (.+)$/, "Move down: $1"],

@@ -1,7 +1,8 @@
-  .rot { display: none; }
-  @media (orientation: portrait) and (max-width: 1100px) {
-    .rot { display: grid; place-items: center; align-content: center; gap: 16px; position: fixed; inset: 0; z-index: 99; background: var(--page); color: var(--tx); text-align: center; padding: 24px; font-size: 15px; }
-    .rot svg { width: 64px; height: 64px; stroke: var(--tx); fill: none; stroke-width: 1.5; } .rot .btn { height: 52px; padding: 0 22px; margin-top: 8px; }
+  /* always landscape (22 dec): upright, the app is drawn turned a quarter (the first tap also asks the browser to hold
+     landscape in full screen, start.js landFull; Chrome on Android allows it there) */
+  @media (orientation: portrait) and (pointer: coarse) {
+    :root { --vh: 100vw; --vw: 100dvh; }
+    body { position: fixed; top: 0; left: 100vw; width: 100dvh; height: 100vw; transform: rotate(90deg); transform-origin: 0 0; }
   }
   .lpx { width: auto !important; padding: 0 5px; background: var(--danger) !important; color: var(--page) !important; font-weight: 800; margin-left: 6px; }   /* removing the page: red with ⚠ */
   .pcs button { height: 44px; font-size: 13px; }   /* SEQ's note keys, finger-sized */

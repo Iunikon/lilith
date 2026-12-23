@@ -1,6 +1,11 @@
 /* ------------------------------------------------------------------ start --- */
 /* hold landscape from the first tap where the browser lets a page do it (installed, or in full screen): tablet note 33 */
 const landLock = () => { try { screen.orientation?.lock?.("landscape")?.catch?.(() => {}); } catch (e) { /* (not allowed here) */ } };
+/* (22 dec) always landscape: on a touch screen the first tap goes full screen and holds landscape there (styles/review.css
+   turns the app while it is still upright) */
+const landFull = () => { if (document.fullscreenElement || !document.fullscreenEnabled) { landLock(); return; }
+  document.documentElement.requestFullscreen().then(landLock).catch(() => {}); };
+if (matchMedia("(pointer: coarse)").matches) document.addEventListener("pointerdown", landFull, { once: true, capture: true });
 $("connect").onclick = () => { landLock(); connectMidi(); };
 /* (13 nov) the demo: the whole app on the example FM-1, to see it without the synth; it does not turn pages on its own
    (Seguir off) until you switch Seguir on. Reloading the page leaves it */
