@@ -46,6 +46,8 @@ function modLay() {
   };
   const placedO = new Set(MOD_OUT), outs = MOD_OUT.filter((c) => c < src.length);
   src.forEach((_, c) => { if (c && !placedO.has(c)) outs.push(c); });
+  const grp = (c) => { const l = src[c] || ""; return /^LFO/.test(l) ? 0 : /^ENV/.test(l) ? 1 : /^SEQ/.test(l) ? 2 : /^MAC/.test(l) ? 3 : modType(c) === "perf" ? 4 : 5; };
+  outs.sort((a, b) => grp(a) - grp(b));   /* (by kind, as the inputs are in modules: LFO, ENV, SEQ, MAC, performance, the rest) */
   const per = Math.max(1, Math.ceil(outs.length / 3)), ostep = (W - 2 * MB.OM) / Math.max(1, per - 1);
   outs.forEach((c, i) => jack(true, c, MB.OM + (i % per) * ostep, MB.OY[Math.floor(i / per)] ?? MB.OY[2], ostep / 2));
   const placedI = new Set(MOD_IN.flatMap((r) => r.flatMap(([, js]) => js.map((j) => (Array.isArray(j) ? j[0] : j)))));
@@ -63,7 +65,10 @@ function modLay() {
     row.forEach(([t, js, key], gi) => {
       const w = wt[gi] * step, x0 = x + (w - js.length * step) / 2;
       mods.push({ t, key, x: Math.round(x + 3), y: y - 52, w: Math.round(w - 6), h: 130 });
-      js.forEach(([c, cap], i) => jack(false, c, x0 + i * step + step / 2, y, step / 2, cap, key));
+      js.forEach(([c, cap], i) => {
+        const e = c >= 7 && c <= 14 && M.info && desc(0, M.info.pe0 + c - 7), el = e && e.label;   /* E1..E8: the engine's EDIT values, by name */
+        jack(false, c, x0 + i * step + step / 2, y, step / 2, cap || (el && el !== (dst[c] || "") ? el : ""), key);
+      });
       x += w + MB.GAP * step;
     });
     y += MB.IRH;
@@ -75,13 +80,15 @@ function modSvg() {
   const L = modLay(), cab = modCables(), dr = MOD.drag || (MOD.arm ? { from: MOD.arm, x: null } : null), from = dr && L.jacks.get(dr.from);
   if (MOD.sel != null && !cab.some((c) => c.n === MOD.sel)) MOD.sel = null;
   const o = [`<svg class="mdb" id="mdb" viewBox="0 0 ${L.w} ${L.h}" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Conexiones del modular">`,
-    `<text class="mdsec" x="8" y="26">SALIDAS</text><text class="mdsec" x="8" y="${MB.IY - 66}">ENTRADAS</text>`];
+    `<text class="mdsec" x="8" y="26">SALIDAS</text><text class="mdsec" x="8" y="${MB.IY - 66}">ENTRADAS</text><text class="mdcap mdleg" x="150" y="${MB.IY - 66}">salida: relleno · entrada: hueco · anillo azul pide afinación, amarillo pide disparo, gris cualquier señal</text>`];
   let lx = L.w - 8;
   for (const [ty, tx] of [["dc", "+V"], ["perf", "PERF"], ["mod", "MOD"], ["env", "ENV"], ["gate", "GATE"], ["pitch", "PITCH"]]) {
     lx -= 36 + tx.length * MB.CH; o.push(`<rect x="${lx}" y="13" width="28" height="10" rx="5" style="fill:${MOD_COL[ty]}"/><text class="mdleg" x="${lx + 36}" y="26">${tx}</text>`); lx -= 18;
   }
   for (const m of L.mods) o.push(`<rect class="mdmod${MOD.pick.k === "m:" + m.key ? " mdpk" : ""}" data-mod="${m.key}" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="8"/>`);
-  const st = (j) => (dr ? (j.k === dr.from ? " from" : from && j.out !== from.out ? " ok" : " bad") : "");
+  const near = dr && dr.x != null && (() => { const n = modAt(dr.x, dr.y, L); return n && from && n.out !== from.out ? n.k : ""; })();
+  const st = (j) => (dr ? (j.k === dr.from ? " from" : from && j.out !== from.out ? (j.k === near ? " ok near" : " ok") : " bad") : "");
+  const focus = MOD.arm || (L.jacks.has(MOD.pick.k) ? MOD.pick.k : "");   /* a jack tapped: only its cables stay bright */
   const ring = (j) => `<circle class="mdring" cx="${j.x}" cy="${j.y}" r="${MB.JR}" style="stroke:${j.col};fill:${j.out ? j.col : "var(--page)"}"/><circle class="mdhole" cx="${j.x}" cy="${j.y}" r="${j.out ? 6 : 9}"/>`;
   for (const j of L.jacks.values())
     o.push(`<g class="mdj${st(j)}${MOD.arm === j.k ? " arm" : ""}" data-jack="${j.k}"><title>${esc(j.name)}</title><circle class="mdhalo" cx="${j.x}" cy="${j.y}" r="${MB.JR + 10}"/>${ring(j)}</g>`);
@@ -91,7 +98,7 @@ function modSvg() {
     if (!a || !b || (dr && dr.slot === c.n)) continue;
     plugged.add(a.k); plugged.add(b.k);
     const d = modCurve(a.x, a.y, b.x, b.y), col = MOD_COL[modType(c.s)], w = Math.round(4 + Math.abs(c.a) / 64 * 8);   /* (the stroke says how much; dashed: negative) */
-    o.push(`<g class="mdc${c.n === MOD.sel ? " sel" : ""}" data-slot="${c.n}"><title>${esc(`${a.name} → ${b.name} ${modAmt(c.a)}`)}</title>`,
+    o.push(`<g class="mdc${c.n === MOD.sel ? " sel" : ""}${focus && focus !== a.k && focus !== b.k && c.n !== MOD.sel ? " dim" : ""}" data-slot="${c.n}"><title>${esc(`${a.name} → ${b.name} ${modAmt(c.a)}`)}</title>`,
       `<path class="mdcs" d="${d}" style="stroke-width:${w + 6}"/><path class="mdcc${c.a < 0 ? " neg" : ""}" d="${d}" style="stroke:${col};stroke-width:${w}"/>`,
       `<circle class="mdplug" data-end="${c.n}:s" cx="${a.x}" cy="${a.y}" r="11" style="fill:${col}"/><circle class="mdplug" data-end="${c.n}:d" cx="${b.x}" cy="${b.y}" r="11" style="fill:${col}"/></g>`);
   }
@@ -115,6 +122,7 @@ function modSvg() {
    fine with the finger held still, a double tap back to as loaded), or what to do next */
 function modSelBar() {
   const c = modCables().find((x) => x.n === MOD.sel), { src, dst } = modNames();
+  if (!c && MOD.undo) return `<div class="mdsel"><p class="mdhint">${MOD.undo.length} cables quitados.</p><button class="btn" data-md="undo"><svg class="i"><use href="#i-undo"/></svg>Deshacer</button></div>`;
   if (!c) {
     const L = MOD.arm && modLay(), j = L && L.jacks.get(MOD.arm);
     const t = j ? `${j.name}: ahora toca ${j.out ? "una entrada" : "una salida"} para unirlas, o la misma para soltar.`
@@ -135,7 +143,7 @@ function modKnobs() {
   const pages = titles.map((t) => LAYOUT.find((p) => p.title === t && pageOn(p))).filter(Boolean)
     .map((p) => ({ title: p.title, folder: p.folder, s: p.scope, ids: p.ids }));
   const body = pages.map((p) => pageRow(p, null)).join("");
-  return `<header class="mdkh" data-mdmove="1"><svg class="i"><use href="#i-patch"/></svg><b>${esc(name)}</b>${j && !k.startsWith("m:") ? `<span>${j.out ? "salida" : "entrada"}</span>` : ""}
+  return `<header class="mdkh" data-mdmove="1"><svg class="i"><use href="#i-knob"/></svg><b>${esc(name)}</b>${j && !k.startsWith("m:") ? `<span>${j.out ? "salida" : "entrada"}</span>` : ""}
     <button class="mdx" data-md="close" aria-label="Cerrar las perillas"><svg class="i"><use href="#i-x"/></svg></button></header>
     ${body || `<p class="pce">Esto no tiene perillas propias en el FM-1: se mueve solo con cables.</p>`}`;
 }
@@ -151,7 +159,7 @@ function modRender(knobs) {
   if (S.folder !== "MODULAR") return;
   const box = $("mdbox"); if (!box) { renderWork(); return; }
   box.innerHTML = modSvg();
-  const subj = `${MOD.sel}|${MOD.arm}|${modFull()}|${MOD.sel != null ? JSON.stringify(modCables().find((x) => x.n === MOD.sel) || 0).replace(/"a":-?\d+/, "") : ""}`;
+  const subj = `${MOD.sel}|${MOD.arm}|${modFull()}|${!!MOD.undo}|${MOD.sel != null ? JSON.stringify(modCables().find((x) => x.n === MOD.sel) || 0).replace(/"a":-?\d+/, "") : ""}`;
   if (subj !== MOD.barFor) { MOD.barFor = subj; $("mdfoot").innerHTML = modSelBar(); }
   if (knobs) { const k = $("mdk"); k.hidden = !MOD.pick.k; k.innerHTML = MOD.pick.k ? modKnobs() : ""; k.style.cssText = modPos(); }
   const nc = modCables().length, n = document.querySelector(".mdn");
@@ -253,10 +261,13 @@ document.addEventListener("pointercancel", () => { if (MOD.drag) { MOD.drag = nu
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-md]"); if (!b) return;
   if (b.dataset.md === "close") { modPick(""); return; }
+  if (b.dataset.md === "undo" && MOD.undo) { MOD.undo.forEach((c) => modSet(c.n, c.s, c.d, c.a)); MOD.undo = null; clearTimeout(MOD.ut); modRender(); return; }
   if (b.dataset.md === "del" && MOD.sel != null) { modSet(MOD.sel, 0, 0, 0); MOD.sel = null; modRender(); }
   if (b.dataset.md === "clear") {
     if (b.dataset.arm !== "1") { b.dataset.arm = "1"; b.dataset.at = performance.now(); b.textContent = "⚠ ¿Seguro?"; setTimeout(() => { b.dataset.arm = ""; b.textContent = "Quitar todos"; }, 3000); return; }
     if (performance.now() - +b.dataset.at < 400) return;   /* (the second tap at least 0.4 s after the first, as every erase) */
-    modCables().forEach((c) => modSet(c.n, 0, 0, 0)); MOD.sel = null; modRender();
+    b.dataset.arm = ""; b.textContent = "Quitar todos";
+    MOD.undo = modCables(); clearTimeout(MOD.ut); MOD.ut = setTimeout(() => { MOD.undo = null; modRender(); }, 12000);
+    MOD.undo.forEach((c) => modSet(c.n, 0, 0, 0)); MOD.sel = null; modRender();
   }
 });
