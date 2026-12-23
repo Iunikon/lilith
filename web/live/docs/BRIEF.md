@@ -4,14 +4,14 @@ Documento de contexto para revisar el diseño de LILITH Live con Claude Design o
 
 > **Versión anterior (y archivos de antes: hoy el código está en `estilos/` y `codigo/`, ver `../README.md`).** Para el estado actual (celular, PC, Estudio nativo, LIVE configurable, HYBRID, Biblioteca) y las instrucciones de revisión, ver **`DECISIONS.md`**, que manda donde se contradigan.
 
-> **Proyecto personal.** LILITH Live vive en `main` del fork Iunikon/clipper-fm1 (antes, la rama `live`). Ver `DECISIONS.md`.
+> **Proyecto personal.** LILITH Live vive en `main` del fork Iunikon/lilith (antes, la rama `live`). Ver `DECISIONS.md`.
 
 ## Dónde está
 
 | Qué | Dónde |
 |---|---|
 | **App publicada** | **https://clipper-live-eta.vercel.app**: Vercel, proyecto `clipper-live` en la cuenta `jorge-roblez` (plan Hobby). Abre la app vacía con «Conectar el FM-1» y el botón «Descargar para usar sin internet». |
-| **Código** | Rama `live` del repositorio `clipper-fm1` de Jorge (GitHub [Iunikon/clipper-fm1](https://github.com/Iunikon/clipper-fm1)). Por ahora la rama solo está en local: no se ha subido a GitHub. Nunca va al repositorio original ([isod89/clipper-fm1](https://github.com/isod89/clipper-fm1)). |
+| **Código** | Rama `live` del repositorio `clipper-fm1` de Jorge (GitHub [Iunikon/lilith](https://github.com/Iunikon/lilith)). Por ahora la rama solo está en local: no se ha subido a GitHub. Nunca va al repositorio original ([isod89/clipper-fm1](https://github.com/isod89/clipper-fm1)). |
 | **Archivos** | `web/live/` (la fuente y este brief), `web/live.html` (la app montada), `tools/live_build.py`, `firmware/src/editor_live.c`. |
 | **Editor clásico (Estudio)** | `clipper-editor-1.3.1.html`, publicado junto a la app en Vercel. |
 | **Firmware** | Clipper 1.3.1 con el protocolo 15 de Live (`build/felucca.fwsc`), instalado en el FM-1. |

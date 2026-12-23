@@ -1,12 +1,12 @@
 # Seguir en casa
 
-Notas para retomar LILITH Live en otra computadora, al día el 17 de noviembre de 2026. Todo está en `main` de [Iunikon/clipper-fm1](https://github.com/Iunikon/clipper-fm1); el último commit con código es `cb6f5a9`.
+Notas para retomar LILITH Live en otra computadora, al día el 17 de noviembre de 2026. Todo está en `main` de [Iunikon/lilith](https://github.com/Iunikon/lilith); el último commit con código es `cb6f5a9`.
 
 ## Dónde quedó
 
 | Qué | Estado |
 |---|---|
-| Código | `main` de Iunikon/clipper-fm1, al día. Nada sin subir. |
+| Código | `main` de Iunikon/lilith, al día. Nada sin subir. |
 | App publicada | https://clipper-live-eta.vercel.app, con todo lo de `cb6f5a9`. |
 | Firmware | El código de CURSOR (comando Live 114) está en `firmware/src/editor_live.c` desde `c9f7368`, pero **todavía no está flasheado** en el FM-1. |
 | Pruebas | `tests/live_editor_test.c`: 51 comprobaciones, pasan. |
@@ -39,7 +39,7 @@ El detalle está en [`CHANGELOG.md`](CHANGELOG.md) y las reglas del celular en [
 ## Poner la computadora a punto
 
 ```bash
-git clone https://github.com/Iunikon/clipper-fm1.git
+git clone https://github.com/Iunikon/lilith.git
 cd clipper-fm1
 pip install fonttools                 # opcional: la fuente solo con los glifos usados (unos 55 KiB menos)
 python3 tools/live_build.py           # -> web/live.html
@@ -52,7 +52,7 @@ El código está explicado en [`../README.md`](../README.md): archivos pequeños
 ## Subir cambios
 
 - **Commits:** terminar con `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` si los hace Claude.
-- **Push:** solo a `origin` (Iunikon/clipper-fm1). **Nunca** push ni PR a `isod89/clipper-fm1` (el repo del creador).
+- **Push:** solo a `origin` (Iunikon/lilith). **Nunca** push ni PR a `isod89/clipper-fm1` (el repo del creador).
 - **Vercel:** proyecto `clipper-live`. La carpeta `build/` no está en git, así que en una computadora nueva hay que enlazarla una vez:
 
 ```bash
