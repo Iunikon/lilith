@@ -1,4 +1,4 @@
-# Clipper Live: decisiones e instrucciones para seguir
+# LILITH Live: decisiones e instrucciones para seguir
 
 Estado al 12 de noviembre de 2026, rama `main` del fork [Iunikon/clipper-fm1](https://github.com/Iunikon/clipper-fm1) (la antigua rama `live` se fusionó ahí, junto con la página FAVS y los cambios del firmware). Este documento sustituye a `BRIEF.md` donde se contradigan: BRIEF es de antes de las versiones de celular y PC, de Estudio nativo y de LIVE configurable.
 
@@ -242,7 +242,7 @@ python3 tools/live_build.py --site build/vercel
 cd build/vercel && PATH=$HOME/.local/opt/node/bin:$PATH vercel deploy --prod --yes --project clipper-live
 ```
 
-Commits: en `main`, con el prefijo `Clipper Live:` (o `Clipper 1.4 (FM-1):` si es firmware). Copia a `~/clipper-out/clipper-live.html` después de cada build que importe.
+Commits: en `main`, con el prefijo `LILITH Live:` (o `Clipper 1.4 (FM-1):` si es firmware). Copia a `~/clipper-out/clipper-live.html` después de cada build que importe.
 
 ---
 

@@ -89,7 +89,7 @@ $("edit").addEventListener("keydown", (e) => {   /* ← → (Shift: one by one),
    Live turns. Where even that is refused (Safari on an iPad), the notice stays: turning the app by CSS would turn every
    drag sideways, and needs the device to test */
 (() => { const d = document.createElement("div"); d.className = "rot"; d.setAttribute("role", "alert");
-  d.innerHTML = `<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20"/><path d="M3 12a9 9 0 0 1 9-9M21 12a9 9 0 0 1-9 9"/></svg><b>Gira el aparato</b><span>Clipper Live se usa en horizontal.</span>
+  d.innerHTML = `<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20"/><path d="M3 12a9 9 0 0 1 9-9M21 12a9 9 0 0 1-9 9"/></svg><b>Gira el aparato</b><span>LILITH Live se usa en horizontal.</span>
     ${document.fullscreenEnabled ? `<button class="btn pri" data-landfs="1">Ver en horizontal</button>` : ""}`;
   document.body.appendChild(d);
   d.addEventListener("click", (e) => { if (!e.target.closest("[data-landfs]")) return;

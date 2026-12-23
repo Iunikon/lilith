@@ -1,10 +1,10 @@
-# Clipper Live: brief para un ajuste y una auditoría de la interfaz
+# LILITH Live: brief para un ajuste y una auditoría de la interfaz
 
-Documento de contexto para revisar el diseño de Clipper Live con Claude Design o Impeccable (`critique`, `audit`, `polish`, `layout`). Explica qué es el producto, quién lo usa, cómo está construido y qué decisiones se tomaron, con su porqué. Así la revisión parte de lo que ya se decidió y no lo deshace sin querer.
+Documento de contexto para revisar el diseño de LILITH Live con Claude Design o Impeccable (`critique`, `audit`, `polish`, `layout`). Explica qué es el producto, quién lo usa, cómo está construido y qué decisiones se tomaron, con su porqué. Así la revisión parte de lo que ya se decidió y no lo deshace sin querer.
 
 > **Versión anterior (y archivos de antes: hoy el código está en `estilos/` y `codigo/`, ver `../README.md`).** Para el estado actual (celular, PC, Estudio nativo, LIVE configurable, HYBRID, Biblioteca) y las instrucciones de revisión, ver **`DECISIONS.md`**, que manda donde se contradigan.
 
-> **Proyecto personal.** Clipper Live vive en `main` del fork Iunikon/clipper-fm1 (antes, la rama `live`). Ver `DECISIONS.md`.
+> **Proyecto personal.** LILITH Live vive en `main` del fork Iunikon/clipper-fm1 (antes, la rama `live`). Ver `DECISIONS.md`.
 
 ## Dónde está
 
@@ -27,7 +27,7 @@ cd build/vercel && ~/.local/opt/node/bin/vercel deploy --prod --yes --project cl
 
 ## 1. Qué es
 
-Clipper Live es una **web app para tablet** que va al lado del sintetizador **FM-1** con el firmware **Clipper 1.3.1**. Se conecta al sinte por USB con Web MIDI (SysEx) y hace tres cosas:
+LILITH Live es una **web app para tablet** que va al lado del sintetizador **FM-1** con el firmware **Clipper 1.3.1**. Se conecta al sinte por USB con Web MIDI (SysEx) y hace tres cosas:
 
 1. **Sigue al sinte.** Cuando el músico cambia de página o gira un knob en el FM-1, la tablet va a esa carpeta, ilumina lo que se está tocando y avisa del cambio (por ejemplo, «KNOB 2 · DEC 160 ms → 442 ms»).
 2. **Edita con más espacio que la pantalla del sinte.** El FM-1 tiene una pantalla diminuta y 4 knobs por página. En la tablet las envolventes, el LFO, el filtro y los envíos se ven como gráficas grandes que se arrastran con el dedo.

@@ -1,4 +1,4 @@
-# The order Clipper Live is joined in (tools/live_build.py). One file a line; # starts a note.
+# The order LILITH Live is joined in (tools/live_build.py). One file a line; # starts a note.
 # The order matters: CSS by its cascade, and the code because some of it runs as the page loads.
 
 [css]

@@ -1,4 +1,4 @@
-# Clipper Live: qué probar con el FM-1
+# LILITH Live: qué probar con el FM-1
 
 Para la tablet con el FM-1 conectado por USB y el firmware de Live instalado (protocolo 15). Ve en orden: primero lo que solo mira, al final lo que borra. Si algo falla, apunta en qué paso y qué dice la pantalla (una foto del sinte y una captura de la tablet ayudan mucho).
 

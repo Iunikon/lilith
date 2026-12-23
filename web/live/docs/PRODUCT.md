@@ -1,4 +1,4 @@
-# Clipper Live — producto
+# LILITH Live — producto
 
 > Resumen de `DECISIONS.md` para que Impeccable (y cualquier revisor) lea las reglas sin que haya que explicárselas. Donde se contradigan, manda `DECISIONS.md`.
 

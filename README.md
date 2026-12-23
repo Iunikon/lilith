@@ -1,26 +1,24 @@
-<p align="center"><img src="assets/logo/clipper-logo.png" alt="Clipper" width="460"></p>
+<p align="center"><img src="assets/logo/lilith-logo.png" alt="LILITH" width="460"></p>
 
-<p align="center"><b>A deep synthesizer firmware for the M-VAVE FM-1.</b><br>
-Free and open source (GPL-3.0). It grew out of <a href="https://github.com/isod89/sloop-fm1">SLOOP</a>, and like SLOOP it is based on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita / Hügelton Instruments.</p>
+<p align="center"><b>LILITH Live: the tablet beside the M-VAVE FM-1.</b><br>
+A personal web app (and the firmware work it talks to) by <a href="https://github.com/Iunikon">Iunikon</a>, free and open source (GPL-3.0). It is built on <a href="https://github.com/isod89/clipper-fm1">Clipper</a> by isod89, which grew out of <a href="https://github.com/isod89/sloop-fm1">SLOOP</a> and is based on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita / Hügelton Instruments.</p>
 
-<p align="center"><b><a href="https://isod89.github.io/clipper-fm1/webapp/installer/">Install it from the browser</a></b> · <a href="https://isod89.github.io/clipper-fm1/webapp/editor/">Editor</a> · <a href="https://github.com/isod89/clipper-fm1/releases">Releases</a> · <a href="QUICKSTART.md">Quick start</a> · <a href="DEMARRAGE-RAPIDE-FR.md">Démarrage rapide (français)</a> · <a href="BUILDING.md">Building</a> · <a href="web/EDITOR_PROTOCOL.md">Editor protocol</a> · <a href="docs/sloop/">SLOOP's manuals</a></p>
+<p align="center"><b><a href="https://clipper.daily-fm.com">Open LILITH Live</a></b> · <a href="web/live/README.md">How the code is laid out</a> · <a href="web/live/docs/TESTING.md">Testing on the FM-1</a> · <a href="web/EDITOR_PROTOCOL.md">Editor protocol</a> · <a href="#clipper-the-firmware-underneath">Clipper, the firmware underneath</a></p>
 
----
+> **Not the official Clipper.** This is Iunikon's fork of [isod89/clipper-fm1](https://github.com/isod89/clipper-fm1), renamed LILITH after the firmware on Iunikon's own FM-1 and its look: a night-blue screen, small rounded corners, what is chosen in a yellow frame, an orange dot when the sound is edited. It is **still being tested on a real FM-1**: use it at your own risk, with a backup. LILITH Live is made for one tablet, a Huawei MatePad 11.5 S in landscape (1400 x 830 CSS px in Chrome).
 
-> **Status: 1.3.1.** Clipper runs on the FM-1. 1.3.1 knows the newer flash chip of the FM-1 units sold recently (see [New in 1.3.1](#new-in-131-the-newer-flash-chip)); 1.3 is a bug-fix release (see [New in 1.3](#new-in-13-a-bug-fix-release)); 1.2 brought SLOOP 2.8.3's fixes (see [New in 1.2](#new-in-12-sloop-283s-fixes-a-steadier-second-core-the-ewi-as-one-voice)). It passes its whole test suite on a computer. There is still a lot to do (see [What is left to do](#what-is-left-to-do)). Install it at your own risk, and keep a backup made with the editor. You can go back to the official firmware (V16 or V15) from the installer page, or to SLOOP with its own `INSTALL-SLOOP.bat`.
+## What is here
 
-## This fork: FAVS, the Live protocol and Clipper Live
-
-> **Fork of [isod89/clipper-fm1](https://github.com/isod89/clipper-fm1) by [Iunikon](https://github.com/Iunikon).** Everything below is on top of the latest Clipper, **1.3.1** (with the newer flash chip, UC25HQ80, of the FM-1 units sold from late 2026), and lives on `main` here. It is **not part of the official Clipper** and it is **still being tested on a real FM-1**: use it at your own risk, with a backup.
+Everything here is on top of the latest Clipper, **1.3.1** (with the newer flash chip, UC25HQ80, of the FM-1 units sold from late 2026).
 
 | What | Where | Status |
 |---|---|---|
 | **SAVE > FAVS**, a page with only your favourites (between USER and TOOLS), and no FAV rows on PRESETS | `firmware/src/ui.c`, `ui_draw.c`, `ui_input.c` | Sent upstream as [isod89/clipper-fm1#48](https://github.com/isod89/clipper-fm1/pull/48) (open) |
 | **Editor protocol v15, "Live"**: the page the synth has open, favourites, the sound list, edited flag, SAVE > TOOLS, play / transport, the synth's scope, the synth pages (LAYER, MORPH, FMX…), state (CPU, scale, REC) and REC | `firmware/src/editor_live.c`, [`web/EDITOR_PROTOCOL.md`](web/EDITOR_PROTOCOL.md#v15-live-a-personal-build-the-tablet-beside-the-fm-1-weblive) | Host tests pass; on the FM-1 in testing |
 | Small firmware fixes for it: an edit from the editor no longer redraws the whole screen (no flicker), an orange **edited** dot after the sound's name | `firmware/src/editor.c`, `ui_draw.c` | In testing |
-| **Clipper Live**, a web app that sits beside the FM-1 (tablet, phone in landscape, PC) | `web/live/` (styles and code in small files) → one file, `web/live.html` | In testing |
+| **LILITH Live**, a web app that sits beside the FM-1 (for a tablet in landscape) | `web/live/` (styles and code in small files) → one file, `web/live.html` | In testing |
 
-### Clipper Live
+### LILITH Live
 
 One HTML file, no libraries, works offline. It connects to the FM-1 over USB with Web MIDI (Chrome / Edge) and:
 
@@ -28,10 +26,11 @@ One HTML file, no libraries, works offline. It connects to the FM-1 over USB wit
 - **edits with room to spare:** every folder laid out like the synth's pages, envelopes / LFO / effects as graphs you drag, a fine mode (hold your finger still), a double tap to go back to the sound as loaded;
 - **LIVE**, your own pages of controls for playing, with a lock; **HOME** with the 16 favourites;
 - **SEQ** (steps or a MIDI view), **REC** like the synth's, and **Estudio**: an advanced sequencer, the whole **HYBRID** patch, samples, a library with tags (the editor's `felucca-library` format), projects, a full backup, settings;
+- **MODULAR**, the sound's matrix as a patch bay (after Stallion's editor): a cable from an output to an input by two taps or a drag, its amount as a knob, a module's knobs in a window over the bay;
 - for the stage: **scenes** (8 snapshots of the sound, recalled at once or morphed over 1–16 bars, an A/B crossfader), **MIDI learn** from another controller, the **set recorded** from the FM-1's USB audio, a **set clock**: all in the web app, nothing in the firmware;
 - Spanish interface, English optional.
 
-**Try it without a synth:** open `web/live.html?mock=1` (an example FM-1). Published build: <https://clipper-live-eta.vercel.app>.
+**Try it without a synth:** open `web/live.html?mock=1` (an example FM-1), or press «Ver la demo» on the connect screen. Published build: <https://clipper.daily-fm.com>.
 
 **With the FM-1** it needs the firmware from this fork (protocol 15):
 
@@ -44,10 +43,26 @@ python3 tools/fm1_install.py build/felucca.fwsc    # needs mido and python-rtmid
 
 ```bash
 python3 tools/live_build.py                        # -> web/live.html (one file, the font and example data inside)
-python3 tools/live_build.py --site build/vercel    # the same, ready to publish
 ```
 
 **Tests:** `tests/live_editor_test.c` checks the v15 protocol (built with ASan / UBSan by `tests/run_tests.sh`). What to try on a real FM-1, step by step: [`web/live/docs/TESTING.md`](web/live/docs/TESTING.md). Design decisions and how to carry on: [`web/live/docs/DECISIONS.md`](web/live/docs/DECISIONS.md) and [`web/live/docs/PRODUCT.md`](web/live/docs/PRODUCT.md) (Spanish). How the code is laid out: [`web/live/README.md`](web/live/README.md). Everything changed so far, day by day: [`web/live/docs/CHANGELOG.md`](web/live/docs/CHANGELOG.md) (Spanish).
+
+---
+
+## Clipper, the firmware underneath
+
+The rest of this page is Clipper's own README (isod89/clipper-fm1), kept as it is.
+
+<p align="center"><img src="assets/logo/clipper-logo.png" alt="Clipper" width="460"></p>
+
+<p align="center"><b>A deep synthesizer firmware for the M-VAVE FM-1.</b><br>
+Free and open source (GPL-3.0). It grew out of <a href="https://github.com/isod89/sloop-fm1">SLOOP</a>, and like SLOOP it is based on <a href="https://github.com/hugelton/Felucca">Felucca</a> by Leo Kuroshita / Hügelton Instruments.</p>
+
+<p align="center"><b><a href="https://isod89.github.io/clipper-fm1/webapp/installer/">Install it from the browser</a></b> · <a href="https://isod89.github.io/clipper-fm1/webapp/editor/">Editor</a> · <a href="https://github.com/isod89/clipper-fm1/releases">Releases</a> · <a href="QUICKSTART.md">Quick start</a> · <a href="DEMARRAGE-RAPIDE-FR.md">Démarrage rapide (français)</a> · <a href="BUILDING.md">Building</a> · <a href="web/EDITOR_PROTOCOL.md">Editor protocol</a> · <a href="docs/sloop/">SLOOP's manuals</a></p>
+
+---
+
+> **Status: 1.3.1.** Clipper runs on the FM-1. 1.3.1 knows the newer flash chip of the FM-1 units sold recently (see [New in 1.3.1](#new-in-131-the-newer-flash-chip)); 1.3 is a bug-fix release (see [New in 1.3](#new-in-13-a-bug-fix-release)); 1.2 brought SLOOP 2.8.3's fixes (see [New in 1.2](#new-in-12-sloop-283s-fixes-a-steadier-second-core-the-ewi-as-one-voice)). It passes its whole test suite on a computer. There is still a lot to do (see [What is left to do](#what-is-left-to-do)). Install it at your own risk, and keep a backup made with the editor. You can go back to the official firmware (V16 or V15) from the installer page, or to SLOOP with its own `INSTALL-SLOOP.bat`.
 
 ---
 

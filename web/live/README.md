@@ -1,6 +1,6 @@
-# Clipper Live: the code
+# LILITH Live: the code
 
-Clipper Live is written in many small files and shipped as **one**: `tools/live_build.py` joins them into `web/live.html`, with the Terminus font (only the glyphs Live uses, when fontTools is installed) and the example data inside. That single file is what gets downloaded, runs offline on the tablet and the phone, and goes up to Vercel.
+LILITH Live is written in many small files and shipped as **one**: `tools/live_build.py` joins them into `web/live.html`, with the Terminus font (only the glyphs Live uses, when fontTools is installed) and the example data inside. That single file is what gets downloaded, runs offline on the tablet and the phone, and goes up to Vercel.
 
 ```bash
 python3 tools/live_build.py                        # -> web/live.html

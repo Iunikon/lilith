@@ -35,7 +35,7 @@ async function connectMidi() {
     return load();
   }
   M.link = null;
-  say("El FM-1 no responde. ¿Tiene instalado Clipper Live (protocolo 15)?", true);
+  say("El FM-1 no responde. ¿Tiene instalado el firmware con Live (protocolo 15)?", true);
 }
 function connectMock() {
   M.mock = true;
@@ -58,7 +58,7 @@ async function load() {
   try {
     say("Leyendo el FM-1…");
     M.info = P.info(await rq(C.INFO, [], { timeout: 600, retries: 3 }));
-    if (!M.info.proto) { say(`Este FM-1 (${M.info.version || "?"}) no tiene Clipper Live. Instala tu firmware con Live (protocolo 15).`, true); return; }
+    if (!M.info.proto) { say(`Este FM-1 (${M.info.version || "?"}) no tiene Live. Instala tu firmware con Live (protocolo 15).`, true); return; }
     if (M.info.proto < 15) { say(`Este FM-1 tiene protocolo ${M.info.proto}: Live necesita tu firmware con Live (15).`, true); return; }
     const pe0 = M.info.pe0, cache = store.get("desc:" + M.info.version);
     const total = M.info.pcount + M.info.gcount;

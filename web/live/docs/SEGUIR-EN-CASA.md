@@ -1,6 +1,6 @@
 # Seguir en casa
 
-Notas para retomar Clipper Live en otra computadora, al día el 17 de noviembre de 2026. Todo está en `main` de [Iunikon/clipper-fm1](https://github.com/Iunikon/clipper-fm1); el último commit con código es `cb6f5a9`.
+Notas para retomar LILITH Live en otra computadora, al día el 17 de noviembre de 2026. Todo está en `main` de [Iunikon/clipper-fm1](https://github.com/Iunikon/clipper-fm1); el último commit con código es `cb6f5a9`.
 
 ## Dónde quedó
 
@@ -64,7 +64,7 @@ npx vercel@latest deploy --prod --yes
 
 ## Pendientes, en orden
 
-> **Lo siguiente:** probar en la tableta, con el dedo y con el FM-1, todo lo del 17 de noviembre: la barra nueva, mantener el nombre de un efecto para editarlo y las notas hechas de [`PRUEBAS-TABLETA.md`](PRUEBAS-TABLETA.md). La lista para ir marcando está en el artefacto «Clipper Live checklist». Con eso queda estable la tableta y sigue revisar el celular.
+> **Lo siguiente:** probar en la tableta, con el dedo y con el FM-1, todo lo del 17 de noviembre: la barra nueva, mantener el nombre de un efecto para editarlo y las notas hechas de [`PRUEBAS-TABLETA.md`](PRUEBAS-TABLETA.md). La lista para ir marcando está en el artefacto «LILITH Live checklist». Con eso queda estable la tableta y sigue revisar el celular.
 >
 > **Por decidir:** un doble toque en el nombre de un efecto lo regresa a como se cargó el sonido (sale «DLY como se cargó»). Ya pasaba antes; ver en la tableta si estorba.
 

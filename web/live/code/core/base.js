@@ -1,5 +1,5 @@
 "use strict";
-/* Clipper Live: the tablet beside the FM-1. Talks to it over Web MIDI with the editor's protocol (v15: PAGE, FAVS,
+/* LILITH Live: the tablet beside the FM-1. Talks to it over Web MIDI with the editor's protocol (v15: PAGE, FAVS,
    LIST; web/EDITOR_PROTOCOL.md), or to a mock with the device's own descriptors (?mock=1, data from tools/live_dump.py).
    One request in flight at a time (Link, as the editor's); the device pushes CHANGED / RELOAD / PAGE / FAVS_CHANGED. */
 

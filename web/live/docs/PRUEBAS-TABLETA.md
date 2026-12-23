@@ -1,6 +1,6 @@
 # Pruebas en la tableta, 14 de noviembre de 2026
 
-Notas de Jorge al usar Clipper Live en la tableta con el FM-1 real, para corregir después. Se probó con el firmware y la app de la última versión de `main` (último commit `2ddfa2c`), así que CURSOR (comando Live 114) ya estaba en el sinte.
+Notas de Jorge al usar LILITH Live en la tableta con el FM-1 real, para corregir después. Se probó con el firmware y la app de la última versión de `main` (último commit `2ddfa2c`), así que CURSOR (comando Live 114) ya estaba en el sinte.
 
 **Plan:** dejar estable la versión de tableta con estas notas y, después, revisar el celular.
 
@@ -164,7 +164,7 @@ Notas de Jorge al usar Clipper Live en la tableta con el FM-1 real, para corregi
 
 ### 33. En vertical, mostrar siempre la app en horizontal
 
-- **Qué pasa:** con la tableta en vertical sale un aviso «Gira el aparato: Clipper Live se usa en horizontal».
+- **Qué pasa:** con la tableta en vertical sale un aviso «Gira el aparato: LILITH Live se usa en horizontal».
 - **Qué se quiere:** no mostrar el aviso y presentar siempre la app en horizontal, aunque el aparato esté en vertical.
 - **Dónde:**
   - el aviso lo arma `code/components/gestures.js` (línea 89), con su texto en inglés en `lang/english.js`;
@@ -452,7 +452,7 @@ Notas de Jorge al usar Clipper Live en la tableta con el FM-1 real, para corregi
 
 - **Qué pasa:** el favicon se parece mucho al logo de Microsoft.
 - **Causa:** son cuatro cuadros de colores en rejilla de 2 × 2 sobre negro (azul `#287cff`, verde, amarillo y naranja, los colores de los knobs), casi el logo de Windows.
-- **Qué se quiere:** un ícono propio de Clipper Live que no se confunda.
+- **Qué se quiere:** un ícono propio de LILITH Live que no se confunda.
 - **Dónde:**
   - el favicon es un SVG escrito dentro de `web/live/template.html` (`<link rel="icon" … data:image/svg+xml…>`, línea 8);
   - los íconos de la app, al instalarla en la pantalla de inicio, son `web/icon-192.png`, `web/icon-512.png` e `web/icon-maskable-512.png`. Hay que cambiarlos también para que coincidan.
